@@ -21,7 +21,7 @@ export async function GET() {
     '',
     'Independent education site for commercial roofing buyers: facility managers,',
     'property managers, and building owners. Owned by James Turner, a roofing',
-    'contractor with 20+ years in roofing and insurance restoration. Ownership is',
+    'contractor with 18 years in roofing and insurance restoration. Ownership is',
     `disclosed at ${SITE.url}/about/. Cost figures are dated planning ranges,`,
     'refreshed on a schedule, not quotes.',
     '',

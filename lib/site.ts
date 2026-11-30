@@ -21,7 +21,7 @@ export const AUTHOR = {
   name: 'James Turner',
   slug: 'james-turner',
   jobTitle: 'Roofing Contractor',
-  credential: 'Roofing contractor with 20+ years in roofing and insurance restoration',
+  credential: 'Roofing contractor with 18 years in roofing and insurance restoration',
   location: 'Charlotte, North Carolina',
   company: 'Best Roofing Now',
   companyUrl: 'https://bestroofingnow.com',

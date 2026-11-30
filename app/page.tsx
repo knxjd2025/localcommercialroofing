@@ -164,7 +164,7 @@ export default function HomePage() {
           <div>
             <p className="spec-label">Who writes this</p>
             <p className="mt-2 text-[15px] leading-relaxed text-graphite-soft">
-              Every page is reviewed by James Turner, a roofing contractor with 20+ years in
+              Every page is reviewed by James Turner, a roofing contractor with 18 years in
               roofing and insurance restoration. Ownership and incentives are disclosed on the{' '}
               <Link href="/about/" className="font-semibold text-spec hover:text-spec-deep">
                 about page
