@@ -1,0 +1,83 @@
+{
+  "_readme": "Repair vs restore vs replace decision tree. Edit questions, answers, and outcome copy here; no code changes needed. Each answer's 'next' points to another node id or to an outcome id. lib/calculators/decisionTree.test.ts validates this file: every reference must exist and every path must terminate. [JAMES: review outcome budget notes before launch]",
+  "start": "leaks",
+  "nodes": {
+    "leaks": {
+      "question": "How often does this roof leak?",
+      "help": "Count service calls over the last 24 months, not just the ones you remember.",
+      "answers": [
+        { "label": "Rarely or never, one isolated spot at most", "next": "membrane" },
+        { "label": "A few times a year, usually after heavy rain", "next": "membrane" },
+        { "label": "Chronically: multiple active leaks in multiple areas", "next": "wet-insulation" }
+      ]
+    },
+    "membrane": {
+      "question": "What does the field of the membrane look like?",
+      "help": "Walk it or review recent inspection photos. Look at seams, flashings, and the surface between them.",
+      "answers": [
+        { "label": "Sound: seams tight, surface flexible, no widespread patching", "next": "age-sound" },
+        { "label": "Aging: seam repairs adding up, surface crazing or chalking heavily", "next": "age-aging" },
+        { "label": "Failing: brittle, shattered, or patched so often crews are patching patches", "next": "replace" }
+      ]
+    },
+    "wet-insulation": {
+      "question": "How much of the insulation below the membrane is wet?",
+      "help": "An infrared or capacitance moisture survey answers this for a few cents per square foot. Guessing is expensive.",
+      "answers": [
+        { "label": "Under 25 percent by area, per a moisture survey", "next": "age-aging" },
+        { "label": "Over 25 percent, or the deck shows rust or rot", "next": "replace" },
+        { "label": "No survey has been done", "next": "assess" }
+      ]
+    },
+    "age-sound": {
+      "question": "Where is the roof in its expected service life?",
+      "help": "Typical service lives: TPO 15 to 25 years, EPDM and PVC 20 to 30, modified bitumen 15 to 25, metal 30 to 45.",
+      "answers": [
+        { "label": "Under 75 percent of expected life", "next": "repair" },
+        { "label": "Past 75 percent of expected life", "next": "restore" }
+      ]
+    },
+    "age-aging": {
+      "question": "Where is the roof in its expected service life?",
+      "help": "A restoration only pays when the substrate is dry and can carry a coating for another 10+ years.",
+      "answers": [
+        { "label": "Under 75 percent of expected life", "next": "restore" },
+        { "label": "Past 75 percent of expected life", "next": "budget-window" }
+      ]
+    },
+    "budget-window": {
+      "question": "When can capital for a full replacement realistically be approved?",
+      "help": "Restoration is often the bridge that buys budget cycles, not a way to avoid replacement forever.",
+      "answers": [
+        { "label": "Within the next 1 to 2 budget years", "next": "replace" },
+        { "label": "Not for 3+ years: I need to buy time", "next": "restore" }
+      ]
+    }
+  },
+  "outcomes": {
+    "repair": {
+      "title": "Repair and maintain",
+      "verdict": "repair",
+      "summary": "This roof has serviceable life left. Fix the isolated problems properly, then protect the asset with semiannual inspections and documented preventive maintenance. Roofs on a PM program routinely reach the top of their service life range; neglected ones rarely do.",
+      "budgetNote": "Plan repairs plus a PM budget around $0.08 to $0.15 per sq ft per year, and start an annual replacement reserve now."
+    },
+    "restore": {
+      "title": "Restore (coating over a sound substrate)",
+      "verdict": "restore",
+      "summary": "The membrane is tired but the assembly underneath is worth saving. A fluid-applied restoration over a dry, prepared substrate typically adds 10 to 20 years at a fraction of replacement cost, and it is usually classified as maintenance rather than capital expense.",
+      "budgetNote": "Budget roughly $2.50 to $6.00 per sq ft for restoration, versus $6.50 to $13.00+ for replacement. Verify moisture first: coatings cannot fix wet insulation."
+    },
+    "replace": {
+      "title": "Budget full replacement",
+      "verdict": "replace",
+      "summary": "Between chronic leaks, saturated insulation, or a membrane at end of life, more repairs are money into a failing assembly. Wet insulation does not dry out in place, it corrodes the deck and destroys R-value. Spend on the new roof, not on prolonging the old one.",
+      "budgetNote": "Planning ranges run $6.50 to $13.00+ per sq ft installed depending on system and tear-off. Run the Flat Roof Cost Estimator with your numbers."
+    },
+    "assess": {
+      "title": "Get a moisture survey before deciding",
+      "verdict": "assess",
+      "summary": "The single number that decides repair versus restore versus replace on a chronically leaking roof is the percentage of wet insulation, and only a moisture survey produces it. Commission an infrared or capacitance survey before approving anyone's proposal, including ours.",
+      "budgetNote": "A moisture survey costs a few cents per square foot and routinely prevents six-figure mistakes in either direction."
+    }
+  }
+}

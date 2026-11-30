@@ -1,0 +1,23 @@
+{
+  "slug": "pvc",
+  "name": "PVC (Polyvinyl Chloride)",
+  "shortName": "PVC",
+  "sheetCode": "LCO-PVC-01",
+  "assembly": "Mechanically attached 60 mil PVC over polyiso on steel deck",
+  "layers": [
+    { "n": 1, "label": "PVC membrane", "material": "60 mil PVC, heat welded seams", "thickness": "60 mil", "role": "membrane", "weight": 0.8 },
+    { "n": 2, "label": "Cover board", "material": "1/2 in high density polyiso or gypsum", "thickness": "1/2 in", "role": "coverboard", "weight": 1.0 },
+    { "n": 3, "label": "Insulation", "material": "Polyiso, R-25 typical, staggered joints", "thickness": "2 x 2.2 in", "role": "insulation", "weight": 2.4 },
+    { "n": 4, "label": "Vapor retarder", "material": "Self adhered sheet, where climate requires", "thickness": "40 mil", "role": "vapor-retarder", "weight": 0.4 },
+    { "n": 5, "label": "Steel deck", "material": "22 ga wide rib, fastened to structure", "thickness": "1.5 in", "role": "deck", "weight": 1.8 }
+  ],
+  "specs": {
+    "serviceLifeYears": [20, 30],
+    "installedCostPerSqFt": [7.5, 13.5],
+    "seams": "Hot air welded",
+    "attachment": "Mechanically attached or fully adhered",
+    "surface": "White, highly reflective",
+    "bestFor": "Restaurants, food plants, and anywhere grease, chemicals, or standing water punish lesser membranes",
+    "watchFor": "Costs more than TPO; plasticizer migration on bargain sheets, so specify a reputable manufacturer"
+  }
+}

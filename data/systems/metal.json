@@ -1,0 +1,23 @@
+{
+  "slug": "metal",
+  "name": "Standing Seam Metal",
+  "shortName": "Metal",
+  "sheetCode": "LCO-MTL-01",
+  "assembly": "Standing seam panels on clips over rigid insulation and steel deck",
+  "layers": [
+    { "n": 1, "label": "Metal panel", "material": "24 ga steel standing seam, Kynar finish", "thickness": "24 ga", "role": "membrane", "weight": 0.7, "fill": "#9FB2B8" },
+    { "n": 2, "label": "Underlayment", "material": "High temp self adhered sheet", "thickness": "40 mil", "role": "vapor-retarder", "weight": 0.4 },
+    { "n": 3, "label": "Substrate board", "material": "1/2 in gypsum or plywood over clips", "thickness": "1/2 in", "role": "coverboard", "weight": 1.0 },
+    { "n": 4, "label": "Insulation", "material": "Polyiso or mineral wool, R-25 typical", "thickness": "2 x 2.2 in", "role": "insulation", "weight": 2.4 },
+    { "n": 5, "label": "Steel deck", "material": "22 ga wide rib, fastened to structure", "thickness": "1.5 in", "role": "deck", "weight": 1.8 }
+  ],
+  "specs": {
+    "serviceLifeYears": [30, 45],
+    "installedCostPerSqFt": [10.0, 18.0],
+    "seams": "Mechanically seamed ribs; concealed clips allow thermal movement",
+    "attachment": "Concealed clip, floating panel",
+    "surface": "Factory finished metal, any color, high SRI options",
+    "bestFor": "Slopes above 1/2:12, owners who want the longest service life and can fund the first cost",
+    "watchFor": "Needs slope to drain; exposed fastener systems are a different, cheaper, shorter lived product often quoted as if equal"
+  }
+}

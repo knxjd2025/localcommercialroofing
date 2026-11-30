@@ -1,0 +1,23 @@
+{
+  "slug": "modified-bitumen",
+  "name": "Modified Bitumen",
+  "shortName": "Mod-Bit",
+  "sheetCode": "LCO-MB-01",
+  "assembly": "Two ply SBS modified bitumen over polyiso on steel deck",
+  "layers": [
+    { "n": 1, "label": "Cap sheet", "material": "SBS granulated cap, torch or self adhered", "thickness": "160 mil", "role": "membrane", "weight": 1.0, "fill": "#8B8378" },
+    { "n": 2, "label": "Base sheet", "material": "SBS smooth base ply", "thickness": "120 mil", "role": "ply", "weight": 0.8 },
+    { "n": 3, "label": "Cover board", "material": "1/2 in high density polyiso or gypsum", "thickness": "1/2 in", "role": "coverboard", "weight": 1.0 },
+    { "n": 4, "label": "Insulation", "material": "Polyiso, R-25 typical, staggered joints", "thickness": "2 x 2.2 in", "role": "insulation", "weight": 2.4 },
+    { "n": 5, "label": "Steel deck", "material": "22 ga wide rib, fastened to structure", "thickness": "1.5 in", "role": "deck", "weight": 1.8 }
+  ],
+  "specs": {
+    "serviceLifeYears": [15, 25],
+    "installedCostPerSqFt": [6.5, 12.5],
+    "seams": "Torched, hot mopped, cold adhesive, or self adhered laps",
+    "attachment": "Adhered plies over mechanically fastened base",
+    "surface": "Granulated (like a giant shingle); reflective coatings available",
+    "bestFor": "High traffic roofs and small commercial where redundancy and puncture resistance matter more than reflectivity",
+    "watchFor": "Torch application is a fire risk that demands certified crews and fire watches; granule loss signals aging"
+  }
+}

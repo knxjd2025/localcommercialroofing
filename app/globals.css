@@ -1,0 +1,350 @@
+@import 'tailwindcss';
+
+/* Design tokens per DESIGN.md: engineering spec sheet, cool technical palette,
+   TPO-white ground, deep spec-book teal primary, polyiso amber data accent. */
+
+@theme {
+  --color-membrane: #f6f8f8;
+  --color-panel: #ffffff;
+  --color-graphite: #1f272b;
+  --color-graphite-soft: #54646c;
+  --color-seam: #dee5e7;
+  --color-seam-strong: #b9c6ca;
+  --color-spec: #0b5a63;
+  --color-spec-deep: #073e45;
+  --color-spec-wash: #e5f0f1;
+  --color-polyiso: #c08312;
+  --color-polyiso-wash: #f8f1df;
+  --color-intact: #2f6b4f;
+  --color-intact-wash: #eaf2ed;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-sc), var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-membrane);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-spec-wash);
+    color: var(--color-spec-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-spec);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Tracked mono label: eyebrows, table heads, sheet codes, metadata. */
+  .spec-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-graphite-soft);
+  }
+
+  /* Display headlines: condensed grotesque, tight tracking. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.08;
+  }
+
+  /* Stacked-layer section divider: membrane / cover board / insulation / deck. */
+  .layer-divider {
+    display: block;
+    border: 0;
+    height: 10px;
+    background-image: linear-gradient(var(--color-graphite) 0, var(--color-graphite) 2px, transparent 2px),
+      linear-gradient(var(--color-seam-strong) 0, var(--color-seam-strong) 1px, transparent 1px),
+      linear-gradient(var(--color-polyiso) 0, var(--color-polyiso) 2px, transparent 2px),
+      linear-gradient(var(--color-seam-strong) 0, var(--color-seam-strong) 1px, transparent 1px);
+    background-size: 100% 2px, 100% 1px, 42px 2px, 100% 1px;
+    background-position: 0 0, 0 4px, 0 7px, 0 9px;
+    background-repeat: repeat-x;
+    opacity: 0.55;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 2px;
+    padding: 0.625rem 1.25rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .btn-primary {
+    background-color: var(--color-spec);
+    color: #ffffff;
+    border: 1px solid var(--color-spec);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-spec-deep);
+    border-color: var(--color-spec-deep);
+  }
+
+  .btn-outline {
+    background-color: var(--color-panel);
+    color: var(--color-graphite);
+    border: 1px solid var(--color-seam-strong);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-spec);
+    color: var(--color-spec);
+  }
+
+  /* Form controls shared by the calculators and the assessment form. */
+  .field-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-graphite);
+    margin-bottom: 0.375rem;
+  }
+
+  .field-input {
+    width: 100%;
+    border: 1px solid var(--color-seam-strong);
+    border-radius: 2px;
+    background-color: var(--color-panel);
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--color-graphite);
+  }
+  .field-input:hover {
+    border-color: var(--color-spec);
+  }
+
+  .field-hint {
+    margin-top: 0.3125rem;
+    font-size: 0.8125rem;
+    color: var(--color-graphite-soft);
+    line-height: 1.45;
+  }
+
+  /* Segmented radio group rendered as buttons. */
+  .seg-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .seg-option {
+    border: 1px solid var(--color-seam-strong);
+    border-radius: 2px;
+    background: var(--color-panel);
+    padding: 0.4375rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-graphite-soft);
+    cursor: pointer;
+    transition: all 120ms ease;
+  }
+  .seg-option:hover {
+    border-color: var(--color-spec);
+  }
+  .seg-option[aria-pressed='true'] {
+    background: var(--color-spec);
+    border-color: var(--color-spec);
+    color: #ffffff;
+  }
+
+  /* Data tables are a first-class design element: mono uppercase heads,
+     strong top rule, hairline row rules, right-aligned numerics via .num. */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: var(--color-panel);
+  }
+  .data-table caption {
+    caption-side: top;
+    text-align: left;
+    padding-bottom: 0.5rem;
+  }
+  .data-table thead th {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-graphite-soft);
+    text-align: left;
+    border-top: 2px solid var(--color-graphite);
+    border-bottom: 1px solid var(--color-seam-strong);
+    padding: 0.5rem 0.75rem;
+  }
+  .data-table tbody td,
+  .data-table tbody th {
+    border-bottom: 1px solid var(--color-seam);
+    padding: 0.5625rem 0.75rem;
+    vertical-align: top;
+    text-align: left;
+    font-weight: 400;
+  }
+  .data-table .num {
+    font-family: var(--font-mono);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Wide tables scroll inside their own container, never the page. */
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  /* Long-form prose. Body face throughout; submittals do not use a serif. */
+  .prose-lco {
+    max-width: 70ch;
+    font-size: 1.0313rem;
+    line-height: 1.75;
+    color: #2b3439;
+  }
+  .prose-lco :where(h2, h3, h4) {
+    font-family: var(--font-display);
+    color: var(--color-graphite);
+    letter-spacing: -0.005em;
+    scroll-margin-top: 5rem;
+  }
+  .prose-lco :where(h2) {
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .prose-lco :where(h3) {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+  .prose-lco :where(p) {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+  .prose-lco :where(ul) {
+    margin: 1rem 0;
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .prose-lco :where(ol) {
+    margin: 1rem 0;
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .prose-lco :where(li) {
+    margin: 0.375rem 0;
+  }
+  .prose-lco :where(a) {
+    color: var(--color-spec);
+    text-decoration: underline;
+    text-decoration-color: rgba(11, 90, 99, 0.35);
+    text-underline-offset: 3px;
+  }
+  .prose-lco :where(a:hover) {
+    color: var(--color-spec-deep);
+    text-decoration-color: currentColor;
+  }
+  .prose-lco :where(strong) {
+    color: var(--color-graphite);
+  }
+  .prose-lco :where(blockquote) {
+    border-left: 3px solid var(--color-polyiso);
+    padding-left: 1rem;
+    color: var(--color-graphite-soft);
+    font-style: normal;
+    margin: 1.25rem 0;
+  }
+  .prose-lco :where(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 1.5rem 0;
+    background: var(--color-panel);
+  }
+  .prose-lco :where(thead th) {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-graphite-soft);
+    text-align: left;
+    border-top: 2px solid var(--color-graphite);
+    border-bottom: 1px solid var(--color-seam-strong);
+    padding: 0.5rem 0.75rem;
+  }
+  .prose-lco :where(tbody td) {
+    border-bottom: 1px solid var(--color-seam);
+    padding: 0.5625rem 0.75rem;
+    vertical-align: top;
+  }
+  .prose-lco :where(code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  /* Data callout: the polyiso accent, reserved for figures worth quoting. */
+  .data-callout {
+    border-left: 3px solid var(--color-polyiso);
+    background: var(--color-polyiso-wash);
+    padding: 0.875rem 1.125rem;
+    border-radius: 2px;
+  }
+
+  /* Cross-section layer build animation: one orchestrated moment on load. */
+  .layer-build {
+    opacity: 0;
+    animation: layer-appear 0.45s ease forwards;
+  }
+
+  @keyframes layer-appear {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .layer-build {
+      opacity: 1;
+      animation: none;
+    }
+  }
+}

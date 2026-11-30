@@ -1,0 +1,24 @@
+{
+  "slug": "coatings",
+  "name": "Roof Coatings and Restoration",
+  "shortName": "Coatings",
+  "sheetCode": "LCO-RC-01",
+  "assembly": "Fluid applied silicone restoration over an existing single ply assembly",
+  "layers": [
+    { "n": 1, "label": "Top coat", "material": "Silicone, 20 to 30 mil dry film", "thickness": "25 mil", "role": "coating", "weight": 0.6, "fill": "#E8EDEE" },
+    { "n": 2, "label": "Reinforcement", "material": "Polyester fabric at seams and details", "thickness": "detail", "role": "ply", "weight": 0.4 },
+    { "n": 3, "label": "Base coat / primer", "material": "Per manufacturer over cleaned membrane", "thickness": "film", "role": "coating", "weight": 0.4 },
+    { "n": 4, "label": "Existing membrane", "material": "Sound, dry TPO, EPDM, mod-bit, or metal", "thickness": "varies", "role": "membrane", "weight": 0.8, "fill": "#C6CFD2" },
+    { "n": 5, "label": "Existing insulation", "material": "Must verify dry by moisture survey", "thickness": "varies", "role": "insulation", "weight": 2.0 },
+    { "n": 6, "label": "Existing deck", "material": "Steel, concrete, or wood", "thickness": "varies", "role": "deck", "weight": 1.8 }
+  ],
+  "specs": {
+    "serviceLifeYears": [10, 20],
+    "installedCostPerSqFt": [2.5, 6.0],
+    "seams": "Seamless once cured; details reinforced with fabric",
+    "attachment": "Adhesion to the prepared existing surface (pull tests matter)",
+    "surface": "White silicone or acrylic, restores reflectivity",
+    "bestFor": "Buying 10 to 20 years on a sound, dry roof at roughly a third of replacement cost, often as a maintenance expense",
+    "watchFor": "Coatings cannot fix wet insulation or a failing membrane; anyone quoting one without a moisture survey is selling paint"
+  }
+}

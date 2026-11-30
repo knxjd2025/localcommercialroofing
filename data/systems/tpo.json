@@ -1,0 +1,23 @@
+{
+  "slug": "tpo",
+  "name": "TPO (Thermoplastic Polyolefin)",
+  "shortName": "TPO",
+  "sheetCode": "LCO-TPO-01",
+  "assembly": "Mechanically attached 60 mil TPO over polyiso on steel deck",
+  "layers": [
+    { "n": 1, "label": "TPO membrane", "material": "60 mil TPO, heat welded seams", "thickness": "60 mil", "role": "membrane", "weight": 0.8 },
+    { "n": 2, "label": "Cover board", "material": "1/2 in high density polyiso or gypsum", "thickness": "1/2 in", "role": "coverboard", "weight": 1.0 },
+    { "n": 3, "label": "Insulation", "material": "Polyiso, R-25 typical, staggered joints", "thickness": "2 x 2.2 in", "role": "insulation", "weight": 2.4 },
+    { "n": 4, "label": "Vapor retarder", "material": "Self adhered sheet, where climate requires", "thickness": "40 mil", "role": "vapor-retarder", "weight": 0.4 },
+    { "n": 5, "label": "Steel deck", "material": "22 ga wide rib, fastened to structure", "thickness": "1.5 in", "role": "deck", "weight": 1.8 }
+  ],
+  "specs": {
+    "serviceLifeYears": [15, 25],
+    "installedCostPerSqFt": [6.5, 12.0],
+    "seams": "Hot air welded, stronger than the sheet itself when done right",
+    "attachment": "Mechanically attached, fully adhered, or induction welded",
+    "surface": "White, highly reflective (gray and tan available)",
+    "bestFor": "The default budget-conscious choice for most low slope commercial roofs, especially cooling dominated climates",
+    "watchFor": "Wide quality spread between manufacturers and thicknesses; weld quality depends on the crew, so inspect seams"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "built-up",
+  "name": "Built-Up Roofing (BUR)",
+  "shortName": "BUR",
+  "sheetCode": "LCO-BUR-01",
+  "assembly": "Four ply built-up roof with gravel surfacing on concrete deck",
+  "layers": [
+    { "n": 1, "label": "Surfacing", "material": "Flood coat with pea gravel ballast", "thickness": "3/8 in", "role": "surfacing", "weight": 0.9 },
+    { "n": 2, "label": "Ply sheets", "material": "4 plies fiberglass felt in hot asphalt", "thickness": "4 ply", "role": "ply", "weight": 1.2 },
+    { "n": 3, "label": "Cover board", "material": "1/2 in high density board", "thickness": "1/2 in", "role": "coverboard", "weight": 1.0 },
+    { "n": 4, "label": "Insulation", "material": "Polyiso, R-25 typical, staggered joints", "thickness": "2 x 2.2 in", "role": "insulation", "weight": 2.4 },
+    { "n": 5, "label": "Concrete deck", "material": "Structural concrete, primed", "thickness": "4 in", "role": "deck", "weight": 2.0, "fill": "#AEB6B9" }
+  ],
+  "specs": {
+    "serviceLifeYears": [20, 30],
+    "installedCostPerSqFt": [7.0, 13.0],
+    "seams": "None in the usual sense: continuous plies in hot asphalt",
+    "attachment": "Hot mopped plies over secured insulation",
+    "surface": "Gravel, mineral cap sheet, or reflective coating",
+    "bestFor": "Institutional buildings that want maximum redundancy and a century of installed track record",
+    "watchFor": "Fewer crews do quality hot work every year; gravel hides damage from inspections and adds real weight"
+  }
+}

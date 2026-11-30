@@ -1,0 +1,23 @@
+{
+  "slug": "epdm",
+  "name": "EPDM (Ethylene Propylene Diene Monomer)",
+  "shortName": "EPDM",
+  "sheetCode": "LCO-EPDM-01",
+  "assembly": "Fully adhered 60 mil EPDM over polyiso on steel deck",
+  "layers": [
+    { "n": 1, "label": "EPDM membrane", "material": "60 mil EPDM, taped seams, fully adhered", "thickness": "60 mil", "role": "membrane", "weight": 0.8, "fill": "#3A4449" },
+    { "n": 2, "label": "Bonding adhesive", "material": "Water or solvent based, full coverage", "thickness": "film", "role": "coating", "weight": 0.3 },
+    { "n": 3, "label": "Cover board", "material": "1/2 in high density polyiso or gypsum", "thickness": "1/2 in", "role": "coverboard", "weight": 1.0 },
+    { "n": 4, "label": "Insulation", "material": "Polyiso, R-25 typical, staggered joints", "thickness": "2 x 2.2 in", "role": "insulation", "weight": 2.4 },
+    { "n": 5, "label": "Steel deck", "material": "22 ga wide rib, fastened to structure", "thickness": "1.5 in", "role": "deck", "weight": 1.8 }
+  ],
+  "specs": {
+    "serviceLifeYears": [20, 30],
+    "installedCostPerSqFt": [6.0, 11.5],
+    "seams": "Seam tape (older systems used liquid adhesive; tape is far more reliable)",
+    "attachment": "Fully adhered, mechanically attached, or ballasted",
+    "surface": "Black standard (white on demand); absorbs heat, sheds snow",
+    "bestFor": "Proven 50 year track record, forgiving in cold climates, easy to repair for decades",
+    "watchFor": "Black surface raises cooling loads in hot climates; seam adhesive on pre-tape era roofs is the usual failure point"
+  }
+}
